@@ -1,0 +1,103 @@
+🦆 liduck — Linux‑Optimized iDevice Toolkit
+
+liduck is a Linux‑native, terminal‑based toolkit for interacting with iPhones, iPads, and iPods using libimobiledevice.
+It is based on zaduck 0.5, but redesigned specifically for Linux systems with:
+
+    Better USB handling
+
+    udev rules checking
+
+    usbmuxd diagnostics
+
+    Linux‑optimized stability tests
+
+    Cleaner dependency detection
+
+    Faster terminal rendering
+
+liduck is lightweight, fast, and designed for real‑world device troubleshooting.
+🟦 Features
+
+    Show Device Info  
+    View name, iOS version, serial number, product type, and connection mode.
+
+    Doctor Mode (Linux Diagnostic) 
+     
+   Medium‑level diagnostic that checks:
+
+    udev rules
+
+    usbmuxd status
+
+    device connection
+
+    mode (normal/recovery/DFU)
+
+    libimobiledevice tool health
+
+    quick USB stability test
+
+        USB Stability Test  
+    Runs 20 rapid pings to detect cable/port issues.
+
+    Crash Log Exporter  
+    Pulls crash logs from the device (if idevicecrashreport is installed).
+
+    Device Storage Info  
+    Shows total and free disk capacity.
+
+    Restore Helpers
+
+        Restore in normal mode
+
+        Restore in recovery mode
+
+    Live Syslog Viewer  
+    Stream real‑time device logs.
+
+    🟩 Installation
+1. Install dependencies
+
+On Ubuntu/Debian:
+
+sudo apt update
+
+sudo apt install libimobiledevice6 
+
+sudo apt install libimobiledevice-utils
+
+sudo apt install usbmuxd
+
+sudo apt install idevicerestore
+
+2. Install udev rules (recommended)
+
+sudo wget -O /etc/udev/rules.d/39-libimobiledevice.rules \
+https://raw.githubusercontent.com/libimobiledevice/libimobiledevice/master/udev/39-libimobiledevice.rules
+
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+
+Now, this is the fun part. To actually install liduck, type cd in terminal and drag the folder with liduck.sh by cd and press enter. After that, type:
+
+chmod +x liduck.sh
+
+And then, actually execute the program. Type:
+
+./liduck.sh
+
+And then you got liduck running good and ready! Now, all you need to do is just navigate to the option you need, and press enter!
+
+You’ll see a menu like:
+
+> Show device info
+  Doctor Mode
+  USB Stability Test
+  Crash Log Exporter
+  Device Storage Info
+  Run idevicerestore (normal mode)
+  Run idevicerestore (recovery mode)
+  View live syslog
+  Exit liduck
+
+  Use ↑ / ↓ to move and Enter to select.
